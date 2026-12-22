@@ -1,9 +1,5 @@
-import orbital from '@/assets/orbital.asset.json';
-import editorial from '@/assets/editorial.asset.json';
-import green from '@/assets/green.asset.json';
 import { z } from 'zod';
 
-export const artwork = { orbital: orbital.url, editorial: editorial.url, green: green.url };
 export const categories = ['Identidade visual', 'Estratégia de marca', 'Direção de arte', 'Campanhas & conteúdo', 'Digital & editorial', 'Projetos autorais'];
 export type BrandApplication = { name: string; evidence: string; image?: string };
 export type Project = { slug: string; title: string; subtitle: string; categories: string[]; image?: string; theme: string; challenge: string; insight: string; concept: string; deliverables: string[]; brands: BrandApplication[] };
