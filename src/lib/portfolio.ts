@@ -5,14 +5,30 @@ import { z } from 'zod';
 
 export const artwork = { orbital: orbital.url, editorial: editorial.url, green: green.url };
 export const categories = ['Identidade visual', 'Estratégia de marca', 'Direção de arte', 'Campanhas & conteúdo', 'Digital & editorial', 'Projetos autorais'];
-export type Project = { slug: string; title: string; subtitle: string; categories: string[]; image: string; theme: string; challenge: string; insight: string; concept: string; deliverables: string[] };
+export type BrandApplication = { name: string; evidence: string; image?: string };
+export type Project = { slug: string; title: string; subtitle: string; categories: string[]; image?: string; theme: string; challenge: string; insight: string; concept: string; deliverables: string[]; brands: BrandApplication[] };
 export const projects: Project[] = [
- { slug: 'materia', title: 'Matéria', subtitle: 'O essencial ganha forma.', categories: ['Identidade visual', 'Estratégia de marca', 'Digital & editorial'], image: artwork.editorial, theme: 'paper', challenge: 'Explorar como uma marca cultural pode expressar profundidade sem perder a clareza.', insight: 'Neste cenário fictício, o valor está no encontro entre conteúdo, materialidade e uma voz acessível.', concept: 'Uma identidade construída a partir do contraste: presença tipográfica, formas elementares e espaço para respirar.', deliverables: ['Conceito de posicionamento', 'Sistema de identidade visual', 'Diretrizes de tipografia e cor', 'Aplicações editoriais e impressas'] },
- { slug: 'vertice', title: 'Vértice', subtitle: 'Novos pontos de encontro.', categories: ['Direção de arte', 'Campanhas & conteúdo', 'Projetos autorais'], image: artwork.green, theme: 'green', challenge: 'Investigar uma linguagem visual para ideias que não cabem em uma única perspectiva.', insight: 'Geometria e transparência permitem comunicar relações, movimento e possibilidades sem recorrer a imagens literais.', concept: 'O ponto em que luz, forma e perspectiva se encontram. Um estudo de direção de arte com objetos abstratos.', deliverables: ['Conceito criativo', 'Direção de arte', 'Composições de campanha', 'Sistema de imagens'] },
- { slug: 'orbita', title: 'Órbita', subtitle: 'Uma ideia. Múltiplas conexões.', categories: ['Estratégia de marca', 'Identidade visual', 'Projetos autorais'], image: artwork.orbital, theme: 'orbit', challenge: 'Traduzir uma ideia de conexão em uma expressão visual coerente e reconhecível.', insight: 'A repetição de um princípio simples pode gerar um sistema rico, em vez de uma coleção de peças isoladas.', concept: 'Curvas interligadas formam uma estrutura aberta: precisão com espaço para novas interpretações.', deliverables: ['Narrativa conceitual', 'Exploração simbólica', 'Sistema visual experimental', 'Estudos de aplicação'] },
+ {
+  slug: 'grupo-mad', title: 'Grupo Mad', subtitle: 'Diferentes marcas. Uma comunicação em conjunto.',
+  categories: ['Campanhas & conteúdo', 'Digital & editorial'], theme: 'mad',
+  challenge: 'Apresentar um grupo gastronômico com diferentes propostas de marca, mantendo clareza na leitura do conjunto e espaço para a expressão de cada uma.',
+  insight: 'O folder reúne Mad Brew Tap & Steak House, Mad Sushi, Mad Garden, Mad Spritz, Mad Poke e Mad Smash. Essa aplicação permite abordar o projeto pela relação entre marcas e pela consistência da comunicação, sem atribuir a ele um rebranding completo.',
+  concept: 'Um ecossistema de marcas visto pela sua expressão: a comunicação apresenta as diferentes propostas do grupo em uma mesma aplicação. O recorte desta curadoria é o sistema de comunicação, não uma estratégia corporativa integral.',
+  deliverables: ['Mockup de folder do Grupo Mad com aplicações das sub-marcas', 'Conjunto de assets e logos de Mad Brew', 'Assets 2x e kits de marca em PDF de Mad Spritz e Mad Poke', 'Logo original em AI e PDF de Mad Garden'],
+  brands: [
+   { name: 'Mad Brew', evidence: 'Conjunto de assets e logos informado no acervo. Trabalho de social media também listado no perfil Behance.' },
+   { name: 'Mad Spritz', evidence: 'Assets 2x e kit de marca em PDF informados no acervo.' },
+   { name: 'Mad Garden', evidence: 'Logo original em AI e PDF informado no acervo.' },
+   { name: 'Mad Poke', evidence: 'Assets 2x e kit de marca em PDF informados no acervo.' },
+  ],
+ },
 ];
 export function filterProjects(category?: string) { return !category || !categories.includes(category) ? projects : projects.filter(p => p.categories.includes(category)); }
-export const studio = { availability: '', email: '', whatsapp: '', linkedin: '', instagram: '', cvUrl: '' };
+export const studio = { availability: '', email: '', whatsapp: '', linkedin: '', instagram: '', cvUrl: '', behance: 'https://www.behance.net/carlosoliveira85' };
+export const otherWorks = [
+ 'Social Media | Cervejaria Mad Brew', 'Portfólio - Comunicação Digital', 'Social Media para Dentista',
+ 'Social Media para Boutique de Carnes', 'Social Media para colégio', 'Social media para pizzaria', 'Social media para psicólogo',
+].map(title => ({ title, url: studio.behance }));
 export const services = [
  { title: 'Estratégia de marca', description: 'Clareza sobre quem você é, para quem existe e por que importa.', deliverables: 'Diagnóstico, análise de contexto, definição de públicos e plataforma de marca.', fit: 'Para negócios em construção ou em um momento de mudança.' },
  { title: 'Posicionamento & narrativa', description: 'Um lugar próprio no mercado. Uma história que faz sentido.', deliverables: 'Proposta de valor, posicionamento, mensagens-chave e tom de voz.', fit: 'Para marcas que precisam organizar sua mensagem e comunicar valor.' },

@@ -5,5 +5,7 @@
 - [x] Check desktop/mobile navigation, filters, cases and form feedback.
 - [ ] Sitemap waits for a real public site address.
 
-- [ ] Replace sample cases with documented work; waits for founder content.
+- [x] Substituir os cases fictícios pela curadoria inicial do Grupo Mad.
+- [ ] Integrar imagens reais do Grupo Mad e submarcas; aguarda conexão OneDrive ou envio dos arquivos visuais.
+- [x] Verificar curadoria, filtros, detalhe, links Behance e visual em desktop/celular.
 - [ ] Configure real contact channels, CV and inquiry delivery; waits for founder details.
