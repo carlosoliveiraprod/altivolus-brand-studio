@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with Portuguese URLs and shared navigation in the root layout; each content page must be directly accessible and have unique metadata.
+- Keep editable portfolio samples and studio contact/status settings in `src/lib/portfolio.ts`; all sample cases must remain clearly labeled and no real credentials or results may be inferred.
+- The inquiry form is an explicitly disclosed front-end prototype until delivery is configured; never report validation as message delivery.
+- Use semantic dark editorial design tokens in `src/styles.css` and CDN asset pointers for original compositions to keep styling coherent and media outside source control.
