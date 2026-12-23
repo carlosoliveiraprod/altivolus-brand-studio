@@ -6,25 +6,41 @@ export type Project = { slug: string; title: string; subtitle: string; categorie
 export const projects: Project[] = [
  {
   slug: 'grupo-mad', title: 'Grupo Mad', subtitle: 'Diferentes marcas. Uma comunicação em conjunto.',
-  categories: ['Campanhas & conteúdo', 'Digital & editorial'], theme: 'mad',
+  categories: ['Campanhas & conteúdo', 'Digital & editorial'], theme: 'mad', image: '/images/grupo-mad/mad-brew-capa.webp',
   challenge: 'Apresentar um grupo gastronômico com diferentes propostas de marca, mantendo clareza na leitura do conjunto e espaço para a expressão de cada uma.',
   insight: 'O folder reúne Mad Brew Tap & Steak House, Mad Sushi, Mad Garden, Mad Spritz, Mad Poke e Mad Smash. Essa aplicação permite abordar o projeto pela relação entre marcas e pela consistência da comunicação, sem atribuir a ele um rebranding completo.',
   concept: 'Um ecossistema de marcas visto pela sua expressão: a comunicação apresenta as diferentes propostas do grupo em uma mesma aplicação. O recorte desta curadoria é o sistema de comunicação, não uma estratégia corporativa integral.',
   deliverables: ['Mockup de folder do Grupo Mad com aplicações das sub-marcas', 'Conjunto de assets e logos de Mad Brew', 'Assets 2x e kits de marca em PDF de Mad Spritz e Mad Poke', 'Logo original em AI e PDF de Mad Garden'],
   brands: [
-   { name: 'Mad Brew', evidence: 'Conjunto de assets e logos informado no acervo. Trabalho de social media também listado no perfil Behance.' },
-   { name: 'Mad Spritz', evidence: 'Assets 2x e kit de marca em PDF informados no acervo.' },
-   { name: 'Mad Garden', evidence: 'Logo original em AI e PDF informado no acervo.' },
-   { name: 'Mad Poke', evidence: 'Assets 2x e kit de marca em PDF informados no acervo.' },
+   { name: 'Mad Brew', evidence: 'Peças de social media da cervejaria publicadas no Behance em 2024, integradas a esta página. Conjunto de assets e logos também informado no acervo.', image: '/images/grupo-mad/mad-brew-01.webp' },
+   { name: 'Mad Spritz', evidence: 'Página do kit de marca original da Mad Spritz, integrado a esta página a partir do acervo do fundador. Assets 2x também informados no acervo.', image: '/images/grupo-mad/mad-spritz-kit.webp' },
+   { name: 'Mad Garden', evidence: 'Logo em contexto no material de onboarding do Grupo Mad (2024), integrado a esta página. Logo original em AI e PDF também informado no acervo.', image: '/images/grupo-mad/mad-garden.webp' },
+   { name: 'Mad Poke', evidence: 'Página do kit de marca original da Mad Poke, integrado a esta página a partir do acervo do fundador. Assets 2x também informados no acervo.', image: '/images/grupo-mad/mad-poke-kit.webp' },
+   { name: 'Mad Smash', evidence: 'Logo e aplicação no material de onboarding do Grupo Mad (2024), integrados a esta página a partir do acervo informado.', image: '/images/grupo-mad/mad-smash.webp' },
   ],
  },
 ];
 export function filterProjects(category?: string) { return !category || !categories.includes(category) ? projects : projects.filter(p => p.categories.includes(category)); }
 export const studio = { availability: '', email: '', whatsapp: '', linkedin: '', instagram: '', cvUrl: '', behance: 'https://www.behance.net/carlosoliveira85' };
+export const madBrewGallery = [
+ { src: '/images/grupo-mad/mad-brew-01.webp', width: 1080, height: 1350, alt: 'Peça de social media da Cervejaria Mad Brew publicada no Behance' },
+ { src: '/images/grupo-mad/mad-brew-02.webp', width: 1080, height: 1350, alt: 'Peça de social media da Cervejaria Mad Brew publicada no Behance' },
+ { src: '/images/grupo-mad/mad-brew-03.webp', width: 1080, height: 1350, alt: 'Peça de social media da Cervejaria Mad Brew publicada no Behance' },
+ { src: '/images/grupo-mad/mad-brew-04.webp', width: 1080, height: 1350, alt: 'Peça de social media da Cervejaria Mad Brew publicada no Behance' },
+ { src: '/images/grupo-mad/mad-brew-05.webp', width: 1400, height: 1750, alt: 'Peça de social media da Cervejaria Mad Brew publicada no Behance' },
+];
+export const folderMockups = [
+ { src: '/images/grupo-mad/folder-mockup-2.webp', width: 1600, height: 1200, alt: 'Mockup do folder impresso do Grupo Mad aberto, reunindo as submarcas' },
+];
 export const otherWorks = [
- 'Social Media | Cervejaria Mad Brew', 'Portfólio - Comunicação Digital', 'Social Media para Dentista',
- 'Social Media para Boutique de Carnes', 'Social Media para colégio', 'Social media para pizzaria', 'Social media para psicólogo',
-].map(title => ({ title, url: studio.behance }));
+ { title: 'Social Media | Cervejaria Mad Brew', url: 'https://www.behance.net/gallery/198612095/Social-Media-Cervejaria-Mad-Brew' },
+ { title: 'Portfólio - Comunicação Digital', url: 'https://www.behance.net/gallery/169968245/Portfolio-Comunicacao-Digital' },
+ { title: 'Social Media para Dentista', url: 'https://www.behance.net/gallery/162305533/Social-Media-para-Dentista' },
+ { title: 'Social Media para Boutique de Carnes', url: 'https://www.behance.net/gallery/162305191/Social-Media-para-Boutique-de-Carnes' },
+ { title: 'Social Media para colégio', url: 'https://www.behance.net/gallery/162304931/Social-Media-para-colgio' },
+ { title: 'Social media para pizzaria', url: 'https://www.behance.net/gallery/162304547/Social-media-para-pizzaria' },
+ { title: 'Social media para psicólogo', url: 'https://www.behance.net/gallery/162302661/Social-media-para-psicologo' },
+];
 export const services = [
  { title: 'Estratégia de marca', description: 'Clareza sobre quem você é, para quem existe e por que importa.', deliverables: 'Diagnóstico, análise de contexto, definição de públicos e plataforma de marca.', fit: 'Para negócios em construção ou em um momento de mudança.' },
  { title: 'Posicionamento & narrativa', description: 'Um lugar próprio no mercado. Uma história que faz sentido.', deliverables: 'Proposta de valor, posicionamento, mensagens-chave e tom de voz.', fit: 'Para marcas que precisam organizar sua mensagem e comunicar valor.' },
