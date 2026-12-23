@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { filterProjects, inquirySchema, projects, otherWorks, studio, folderMockups } from '@/lib/portfolio';
 describe('Portfolio filters',()=>{
- it('shows all samples without a category',()=>expect(filterProjects()).toHaveLength(1));
+ it('shows all samples without a category',()=>expect(filterProjects()).toHaveLength(2));
  it('only returns projects in the selected category',()=>expect(filterProjects('Digital & editorial').map(p=>p.slug)).toEqual(['grupo-mad']));
- it('falls back to all samples for unknown categories',()=>expect(filterProjects('not-a-category')).toHaveLength(1));
+ it('falls back to all samples for unknown categories',()=>expect(filterProjects('not-a-category')).toHaveLength(2));
 });
 describe('Real portfolio curation',()=>{
- it('publishes only Grupo Mad as the main case',()=>expect(projects.map(p=>p.slug)).toEqual(['grupo-mad']));
+ it('publishes Grupo Mad and GastroView as the main cases',()=>expect(projects.map(p=>p.slug)).toEqual(['grupo-mad','gastroview']));
  it('keeps five sub-brands inside the main case rather than standalone cases',()=>expect(projects[0]?.brands.map(b=>b.name)).toEqual(['Mad Brew','Mad Spritz','Mad Garden','Mad Poke','Mad Smash']));
  it('uses real imagery for every sub-brand',()=>{expect(projects[0]?.image).toBe('/images/grupo-mad/mad-brew-capa.webp');expect(projects[0]?.brands.map(b=>b.image)).toEqual(['/images/grupo-mad/mad-brew-01.webp','/images/grupo-mad/mad-spritz-kit.webp','/images/grupo-mad/mad-garden.webp','/images/grupo-mad/mad-poke-kit.webp','/images/grupo-mad/mad-smash.webp']);});
  it('integrates the original folder mockups from the archive',()=>expect(folderMockups.map(m=>m.src)).toEqual(['/images/grupo-mad/folder-mockup-2.webp']));

@@ -19,6 +19,21 @@ export const projects: Project[] = [
    { name: 'Mad Smash', evidence: 'Logo e aplicação no material de onboarding do Grupo Mad (2024), integrados a esta página a partir do acervo informado.', image: '/images/grupo-mad/mad-smash.webp' },
   ],
  },
+ {
+  slug: 'gastroview', title: 'GastroView', subtitle: 'Uma assinatura para enxergar por dentro.',
+  categories: ['Identidade visual'], theme: 'gastroview', image: '/images/gastroview/gastroview-capa.webp',
+  challenge: 'Reconstruir a marca de uma clínica de endoscopia digestiva preservando reconhecimento, com um símbolo capaz de funcionar sozinho, do logotipo à aplicação.',
+  insight: 'O G caligráfico carrega a haste do endoscópio e o arco do estômago: o instrumento e o corpo no mesmo traço. A proposta explora quatro rotas cromáticas — turquesa, turquesa azulado, celeste e cobalto — sobre a mesma construção.',
+  concept: 'Assinatura manuscrita, símbolo redutível e sistema de versões: positivo, negativo e símbolo isolado. A identidade nasce para ser lida em qualquer escala, sem perder a caligrafia que a torna própria.',
+  deliverables: ['Kit de marca com conceito, construção e elementos do símbolo', 'Quatro rotas cromáticas estudadas sobre a mesma assinatura', 'Versões positivo, negativo e símbolo isolado'],
+  brands: [
+   { name: 'Conceito', evidence: 'Página de conceito do kit de marca original: o G, a haste e as quatro rotas de cor.', image: '/images/gastroview/gastroview-conceito.webp' },
+   { name: 'Assinatura', evidence: 'Assinatura completa com descritor Endoscopia Digestiva, em página do kit original.', image: '/images/gastroview/gastroview-assinatura.webp' },
+   { name: 'Elementos', evidence: 'Sumário dos elementos da marca no kit original: construção, adereços e logomarca.', image: '/images/gastroview/gastroview-elementos.webp' },
+   { name: 'Negativo', evidence: 'Versões em negativo sobre azul, em página do kit original.', image: '/images/gastroview/gastroview-negativo.webp' },
+   { name: 'Símbolo', evidence: 'O símbolo isolado em negativo, em página do kit original.', image: '/images/gastroview/gastroview-simbolo.webp' },
+  ],
+ },
 ];
 export function filterProjects(category?: string) { return !category || !categories.includes(category) ? projects : projects.filter(p => p.categories.includes(category)); }
 export const studio = { availability: '', email: '', whatsapp: '', linkedin: '', instagram: '', cvUrl: '', behance: 'https://www.behance.net/carlosoliveira85' };
